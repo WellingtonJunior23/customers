@@ -12,9 +12,9 @@ import com.example.api.repository.CustomerRepository;
 @Service
 public class CustomerService {
 
-	private CustomerRepository repository;
-
 	@Autowired
+	private CustomerRepository repository;
+	
 	public CustomerService(CustomerRepository repository) {
 		this.repository = repository;
 	}
@@ -25,6 +25,23 @@ public class CustomerService {
 
 	public Optional<Customer> findById(Long id) {
 		return repository.findById(id);
+	}
+	
+	public Customer salvar(Customer customer) {
+		return repository.save(customer);
+	}
+	
+	public void deletar(Long id) {
+		repository.deleteById(id);
+	}
+	
+	public Customer atualizar(Long id, Customer customer) {
+		if (repository.existsById(id)) {
+			customer.setId(id);
+			return repository.save(customer);
+		} else {
+			throw new RuntimeException("Customer não encontrado");
+		}
 	}
 
 }

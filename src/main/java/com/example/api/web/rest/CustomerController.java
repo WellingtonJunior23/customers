@@ -4,8 +4,12 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
@@ -17,9 +21,9 @@ import com.example.api.service.CustomerService;
 @RequestMapping("/customers")
 public class CustomerController {
 
-	private CustomerService service;
-
 	@Autowired
+	private CustomerService service;
+	
 	public CustomerController(CustomerService service) {
 		this.service = service;
 	}
@@ -33,6 +37,21 @@ public class CustomerController {
 	public Customer findById(@PathVariable Long id) {
 		return service.findById(id)
 				.orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Customer not found"));
+	}
+	
+	@PostMapping 
+	public Customer salvar(@RequestBody Customer customer) {
+		return service.salvar(customer);
+	}
+	
+	@PutMapping("/{id}")
+	public Customer atualizar(@PathVariable Long id, @RequestBody Customer customer) {
+		return service.atualizar(id, customer);
+	}
+	
+	@DeleteMapping("/{id}")
+	public void deletar(@PathVariable Long id) {
+		service.deletar(id);
 	}
 
 }
